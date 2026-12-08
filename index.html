@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player de Música</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="player">
+    <header class="player__header">
+      <h1>Player de Música</h1>
+      <p class="player__hint">Cole o link de um arquivo <code>.mp3</code> e aperte Tocar.</p>
+    </header>
+
+    <form class="loader" id="loader" novalidate>
+      <input
+        type="url"
+        id="url-input"
+        class="loader__input"
+        placeholder="https://exemplo.com/musica.mp3"
+        autocomplete="off"
+        spellcheck="false"
+        required
+      />
+      <button type="submit" class="btn btn--primary">Tocar</button>
+    </form>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <section class="now-playing" id="now-playing" hidden>
+      <div class="disc" id="disc" aria-hidden="true">
+        <div class="disc__hole"></div>
+      </div>
+      <p class="now-playing__title" id="track-title">—</p>
+      <p class="now-playing__source" id="track-source"></p>
+    </section>
+
+    <section class="controls">
+      <div class="progress">
+        <span class="time" id="current-time">0:00</span>
+        <input
+          type="range"
+          id="seek"
+          class="range range--seek"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Posição da música"
+          disabled
+        />
+        <span class="time" id="duration">0:00</span>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="btn btn--icon" id="back" title="Voltar 10s (←)" disabled>
+          &#9194;
+        </button>
+        <button type="button" class="btn btn--play" id="play" title="Tocar / Pausar (espaço)" disabled>
+          <span id="play-icon">&#9654;</span>
+        </button>
+        <button type="button" class="btn btn--icon" id="forward" title="Avançar 10s (→)" disabled>
+          &#9193;
+        </button>
+      </div>
+
+      <div class="volume">
+        <button type="button" class="btn btn--icon btn--mute" id="mute" title="Mudo (M)">&#128266;</button>
+        <input
+          type="range"
+          id="volume"
+          class="range range--volume"
+          min="0"
+          max="1"
+          step="0.01"
+          value="1"
+          aria-label="Volume"
+        />
+      </div>
+    </section>
+
+    <section class="playlist" id="playlist-section" hidden>
+      <h2 class="playlist__title">Músicas carregadas</h2>
+      <ul class="playlist__list" id="playlist"></ul>
+    </section>
+
+    <audio id="audio" preload="metadata"></audio>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
