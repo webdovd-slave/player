@@ -41,3 +41,7 @@ O navegador só consegue tocar um link se o servidor que hospeda o arquivo permi
 acesso de outra origem (cabeçalho CORS) e o link apontar direto para o arquivo de
 áudio. Links de páginas do YouTube, Spotify ou de pastas compartilhadas do
 Google Drive/Dropbox **não** funcionam — eles devolvem uma página HTML, não um `.mp3`.
+
+## Licença
+
+[MIT](LICENSE).
